@@ -21,8 +21,8 @@ export const BIRTHDAY_CONFIG = {
   topLeftGreeting: 'To My Special Friend',
 
   // Main birthday heading (split into warm white + glowing emerald green)
-  headingPrefix: 'Happy',
-  headingHighlight: 'Birthday!',
+  headingPrefix: 'Happy Birthday!',
+  headingHighlight: 'Soda pottii ✨',
 
   // Handwritten subtitle below the main heading
   subtitle: 'May all your dreams come true...',
