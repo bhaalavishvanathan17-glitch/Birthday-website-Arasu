@@ -17,11 +17,11 @@ export const BIRTHDAY_CONFIG = {
   topLeftGreeting: 'one and only best friend',
 
   // Main birthday heading (warm white + glowing emerald green)
-  headingPrefix: 'Happy',
-  headingHighlight: 'Birthday!',
+  headingPrefix: 'Happy Birthday!',
+  headingHighlight: 'Soda Pottii ✨',
 
   // Highlighted nickname / special words below main heading
-  nicknameHighlight: 'Soda Pottii ✨',
+  // nicknameHighlight: 'Soda Pottii ✨',
 
   // Handwritten subtitle below the heading
   subtitle: 'Unnoda best friend ah na ilanalum enaku needha only one friend',
