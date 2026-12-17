@@ -1,13 +1,13 @@
 import React from 'react';
 import { OutlinedGoldHeart } from './Header';
 
-export default function BirthdayHeading({ prefix, highlight, subtitle }) {
+export default function BirthdayHeading({ prefix, highlight, nickname, subtitle }) {
   return (
     <div className="heading-section">
       {/* Top-center heart decoration */}
       <div className="top-divider" aria-hidden="true">
         <span className="divider-line" />
-        <OutlinedGoldHeart size={24} className="top-divider-heart" />
+        <OutlinedGoldHeart size={22} className="top-divider-heart" />
         <span className="divider-line right" />
       </div>
 
@@ -38,14 +38,21 @@ export default function BirthdayHeading({ prefix, highlight, subtitle }) {
               </defs>
             </svg>
           </span>
-          <OutlinedGoldHeart size={38} className="heading-heart-svg" />
+          <OutlinedGoldHeart size={36} className="heading-heart-svg" />
         </h1>
       </div>
+
+      {/* Highlighted Nickname / Special Word */}
+      {nickname && (
+        <div className="nickname-highlight-wrap">
+          <span className="nickname-highlight">{nickname}</span>
+        </div>
+      )}
 
       {/* Subtitle */}
       <p className="birthday-subtitle">
         <span>{subtitle}</span>
-        <OutlinedGoldHeart size={18} />
+        <OutlinedGoldHeart size={16} />
       </p>
     </div>
   );

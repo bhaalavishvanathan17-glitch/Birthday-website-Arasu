@@ -15,8 +15,8 @@ export default function App() {
 
   return (
     <main className="birthday-stage">
-      {/* Surrounding atmosphere: corner leaves, fairy lights, roses, confetti, particles, reflective floor */}
-      <AtmosphereDecor />
+      {/* Surrounding atmosphere: fireworks, falling flowers, leaves, fairy lights, roses, confetti, particles, floor */}
+      <AtmosphereDecor fireworksBoost={isSurpriseOpen} />
 
       {/* Left & Right 3D Glossy Emerald & Gold Balloons */}
       <Balloons />
@@ -24,6 +24,7 @@ export default function App() {
       {/* Top Greeting & Music Toggle */}
       <Header
         greeting={BIRTHDAY_CONFIG.topLeftGreeting}
+        musicEnabled={BIRTHDAY_CONFIG.musicEnabled}
         musicPath={BIRTHDAY_CONFIG.musicPath}
         musicTitle={BIRTHDAY_CONFIG.musicTitle}
       />
@@ -33,15 +34,18 @@ export default function App() {
         <BirthdayHeading
           prefix={BIRTHDAY_CONFIG.headingPrefix}
           highlight={BIRTHDAY_CONFIG.headingHighlight}
+          nickname={BIRTHDAY_CONFIG.nicknameHighlight}
           subtitle={BIRTHDAY_CONFIG.subtitle}
         />
 
         <BirthdayCake />
 
-        <Countdown
-          targetDate={BIRTHDAY_CONFIG.birthdayDate}
-          completeMessage={BIRTHDAY_CONFIG.countdownCompleteText}
-        />
+        {BIRTHDAY_CONFIG.showCountdown && (
+          <Countdown
+            targetDate={BIRTHDAY_CONFIG.birthdayDate}
+            completeMessage={BIRTHDAY_CONFIG.countdownCompleteText}
+          />
+        )}
 
         <SurpriseButton
           label={BIRTHDAY_CONFIG.surpriseButtonText}

@@ -29,7 +29,7 @@ export function OutlinedGoldHeart({ size = 18, className = '' }) {
   );
 }
 
-export default function Header({ greeting, musicPath, musicTitle }) {
+export default function Header({ greeting, musicEnabled = true, musicPath, musicTitle }) {
   return (
     <header className="top-header">
       <div className="top-left-greeting">
@@ -37,7 +37,7 @@ export default function Header({ greeting, musicPath, musicTitle }) {
         <span>{greeting}</span>
         <OutlinedGoldHeart size={15} className="greeting-heart" />
       </div>
-      <MusicControl musicPath={musicPath} musicTitle={musicTitle} />
+      {musicEnabled && <MusicControl musicPath={musicPath} musicTitle={musicTitle} />}
     </header>
   );
 }

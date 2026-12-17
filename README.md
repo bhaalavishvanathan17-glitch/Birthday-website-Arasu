@@ -21,12 +21,14 @@ npm run preview
 All customizable content lives in `src/config.js` (`BIRTHDAY_CONFIG`):
 
 - `recipientName`: Recipient's name
-- `birthdayDate`: ISO 8601 target date & time (e.g. `"2026-12-25T00:00:00"`)
+- `birthdayDate`: ISO 8601 target date & time (e.g. `"2027-01-05T00:00:00"`)
+- `showCountdown`: Toggle countdown display (`true` / `false`)
 - `topLeftGreeting`: Top-left greeting text
 - `headingPrefix` / `headingHighlight`: Main cursive heading words
+- `nicknameHighlight`: Highlighted nickname/special text below the main heading
 - `subtitle`: Handwritten subtitle below the heading
 - `countdownCompleteText`: Celebration message shown when the timer reaches zero
 - `surpriseButtonText`: Label on the glowing surprise button
-- `surpriseBadge` / `surpriseTitle` / `surpriseMessage` / `surpriseWish` / `surpriseSignature`: Personalized content inside the surprise reveal modal
+- `surpriseBadge` / `surpriseTitle` / `surpriseMessage` / `surpriseWish` / `surpriseSignature`: Personalized content inside the surprise reveal modal (supports Tamil & Unicode)
 - `footerText`: Bottom uppercase letter-spaced message
-- `musicPath` / `musicTitle`: Background music file under `public/assets/`
+- `musicEnabled` / `musicPath` / `musicTitle`: Background music toggle and audio file under `public/assets/`

@@ -1,5 +1,6 @@
 import React from 'react';
 import { OutlinedGoldHeart } from './Header';
+import FireworksCanvas from './FireworksCanvas';
 
 function CornerFoliage({ className }) {
   return (
@@ -196,9 +197,71 @@ const SPARKLE_ITEMS = [
   { top: '57%', right: '26%', size: 4, delay: '0.6s' },
 ];
 
-export default function AtmosphereDecor() {
+const FALLING_FLOWERS = [
+  { left: '9%', size: 16, duration: '11s', delay: '0s', variant: 'blossom' },
+  { left: '17%', size: 13, duration: '13.5s', delay: '-4s', variant: 'petal' },
+  { left: '26%', size: 15, duration: '12s', delay: '-8s', variant: 'blossom' },
+  { left: '38%', size: 12, duration: '14.5s', delay: '-2s', variant: 'petal' },
+  { left: '63%', size: 13, duration: '13s', delay: '-6s', variant: 'petal' },
+  { left: '74%', size: 16, duration: '11.5s', delay: '-3s', variant: 'blossom' },
+  { left: '84%', size: 14, duration: '12.8s', delay: '-9s', variant: 'petal' },
+  { left: '92%', size: 15, duration: '10.8s', delay: '-5s', variant: 'blossom' },
+];
+
+function FallingFlowerSvg({ variant, size }) {
+  if (variant === 'petal') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M12 2C16.5 5 19 10.5 16.5 16C14.5 20 9.5 21.5 7 18C4.5 14.5 6.5 6 12 2Z"
+          fill="#FFF8E3"
+          opacity="0.88"
+        />
+        <path
+          d="M12 4C14 8 14 14 11 18"
+          stroke="#E5C882"
+          strokeWidth="1"
+          strokeLinecap="round"
+          opacity="0.6"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <circle cx="14" cy="7" r="4.8" fill="#FFFDF5" opacity="0.9" />
+      <circle cx="20.5" cy="12" r="4.8" fill="#FFF8E4" opacity="0.88" />
+      <circle cx="18" cy="19.5" r="4.8" fill="#F4E5C0" opacity="0.86" />
+      <circle cx="10" cy="19.5" r="4.8" fill="#FFF8E4" opacity="0.88" />
+      <circle cx="7.5" cy="12" r="4.8" fill="#FFFDF5" opacity="0.9" />
+      <circle cx="14" cy="14" r="3.2" fill="#FFD75A" />
+    </svg>
+  );
+}
+
+export default function AtmosphereDecor({ fireworksBoost = false }) {
   return (
     <div className="decor-layer" aria-hidden="true">
+      {/* Ambient Emerald & Gold Fireworks */}
+      <FireworksCanvas boost={fireworksBoost} />
+
+      {/* Gentle Falling White Flowers & Petals */}
+      <div className="falling-flowers-layer">
+        {FALLING_FLOWERS.map((flower, idx) => (
+          <span
+            key={`flower-${idx}`}
+            className="falling-flower"
+            style={{
+              left: flower.left,
+              animationDuration: flower.duration,
+              animationDelay: flower.delay,
+            }}
+          >
+            <FallingFlowerSvg variant={flower.variant} size={flower.size} />
+          </span>
+        ))}
+      </div>
       {/* Corner Dark Green Leaves */}
       <CornerFoliage className="corner-foliage left" />
       <CornerFoliage className="corner-foliage right" />

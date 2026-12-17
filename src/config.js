@@ -5,27 +5,26 @@
  * without changing any component files.
  */
 
-// Default target: 7 days from initial load if you want to see a live ticking countdown,
-// or replace with an exact ISO date string like "2026-12-25T00:00:00".
-const DEFAULT_UPCOMING_DATE = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000 + 8 * 60 * 60 * 1000 + 24 * 60 * 1000 + 45 * 1000).toISOString();
-
 export const BIRTHDAY_CONFIG = {
-  // Recipient's name (shown inside the personalized surprise modal)
-  recipientName: 'Arasu',
+  // Recipient's name
+  recipientName: 'Harini',
 
-  // Target birthday date & time (ISO 8601 format, e.g. "2026-12-25T00:00:00")
-  // Tip: Set to a past date or current time to preview the "It's Time!" celebration state.
-  birthdayDate: DEFAULT_UPCOMING_DATE,
+  // Target birthday date & time: 05/01/2027 at 12:00 AM (local time)
+  birthdayDate: '2027-01-05T00:00:00',
+  showCountdown: true,
 
   // Top-left corner greeting
-  topLeftGreeting: 'To My Special Friend',
+  topLeftGreeting: 'one and only best friend',
 
-  // Main birthday heading (split into warm white + glowing emerald green)
-  headingPrefix: 'Happy Birthday!',
-  headingHighlight: 'Soda pottii ✨',
+  // Main birthday heading (warm white + glowing emerald green)
+  headingPrefix: 'Happy',
+  headingHighlight: 'Birthday!',
 
-  // Handwritten subtitle below the main heading
-  subtitle: 'May all your dreams come true...',
+  // Highlighted nickname / special words below main heading
+  nicknameHighlight: 'Soda Pottii ✨',
+
+  // Handwritten subtitle below the heading
+  subtitle: 'Unnoda best friend ah na ilanalum enaku needha only one friend',
 
   // Countdown completion message (shown when timer reaches 00:00:00:00)
   countdownCompleteText: 'Happy Birthday! Today is Your Day!',
@@ -35,17 +34,17 @@ export const BIRTHDAY_CONFIG = {
 
   // Personalized surprise modal content
   surpriseBadge: 'A Special Birthday Wish',
-  surpriseTitle: 'Happy Birthday, Arasu!',
-  surpriseMessage:
-    'Wishing you a year filled with unforgettable moments, boundless joy, radiant health, and every success your heart desires. Thank you for bringing so much warmth and light into the lives of everyone around you.',
+  surpriseTitle: 'Happy Birthday, Harini!',
+  surpriseMessage: 'உன்னோடு நானும் போன தூரம் யாவும் நெஞ்சிலே..!',
   surpriseWish:
-    'May every candle you blow out today turn into a bright dream coming true tomorrow, and may happiness follow you in every step you take.',
-  surpriseSignature: 'With warmest wishes & endless celebration',
+    'வாழ்க்கையில் நிறைய பேர் வரலாம், போகலாம்... ஆனால் சில பேர் மட்டும் நம்ம வாழ்க்கையில ஒரு அழகான நினைவாகவே மாறிடுவாங்க. அப்படி என் வாழ்க்கையில் கிடைத்த ஒரு அழகான உறவுதான் நீ! ❤️\nஎப்போதும் இப்படியே சந்தோஷமா இரு. உன் எல்லா கனவுகளும் நிஜமாகட்டும். இனிய பிறந்தநாள் வாழ்த்துகள் என் அன்பான Bestie! 🫂❤️',
+  surpriseSignature: 'With Warmest Wishes & Endless Celebration',
 
   // Bottom footer message
   footerText: 'STAY HAPPY ALWAYS',
 
-  // Local background music file path (inside public/)
-  musicPath: '/assets/birthday-music.m4a',
-  musicTitle: 'Birthday Celebration Melody',
+  // Background music configuration
+  musicEnabled: true,
+  musicPath: '/assets/kadhaipoma.mp3',
+  musicTitle: 'Kadhaippoma',
 };
